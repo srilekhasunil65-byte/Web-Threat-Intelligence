@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dark Web Threat Intelligence</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>CYBER THREAT INTELLIGENCE</h1>
+    <p>Security Monitoring & Indicator Analysis Platform</p>
+</header>
+
+<div class="container">
+
+    <section class="card">
+        <h2>Threat Indicator Analysis</h2>
+
+        <form method="POST">
+            <input
+                type="text"
+                name="indicator"
+                placeholder="Enter IP, Domain, URL or Email"
+                required
+            >
+
+            <button type="submit">ANALYZE INDICATOR</button>
+        </form>
+    </section>
+
+   {% if result %}
+<section class="card">
+
+    <h2>Indicator Analysis</h2>
+
+    <p><strong>Type:</strong> {{ result.type }}</p>
+
+    <p><strong>Severity:</strong> {{ result.severity }}</p>
+
+    <p><strong>Description:</strong> {{ result.description }}</p>
+
+</section>
+{% endif %}
+
+
+{% if vt_result %}
+<section class="card">
+
+    <h2>VirusTotal Intelligence Report</h2>
+
+    {% if vt_result.error %}
+
+        <p>{{ vt_result.error }}</p>
+
+    {% else %}
+
+        <p><strong>Status:</strong> {{ vt_result.status }}</p>
+
+        {% if vt_result.malicious is defined %}
+
+            <p>🔴 Malicious: {{ vt_result.malicious }}</p>
+
+            <p>🟠 Suspicious: {{ vt_result.suspicious }}</p>
+
+            <p>🟢 Harmless: {{ vt_result.harmless }}</p>
+
+            <p>⚪ Undetected: {{ vt_result.undetected }}</p>
+
+            <p>
+                <strong>Note:</strong>
+                These are VirusTotal's reported detection counts,
+                not a guarantee that an indicator is safe or malicious.
+            </p>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+{% endif %}
+        
